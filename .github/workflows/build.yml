@@ -32,7 +32,7 @@ jobs:
             0x0 .pio/build/acquirer_fun_os/bootloader.bin \
             0x8000 .pio/build/acquirer_fun_os/partitions.bin \
             0xe000 ~/.platformio/packages/framework-arduinoespressif32/tools/partitions/boot_app0.bin \
-            0x11000 .pio/build/acquirer_fun_os/firmware.bin
+            0x20000 .pio/build/acquirer_fun_os/firmware.bin
       - name: Verify single firmware image
         run: |
           test -s release/Acquirer-FunOS-ESP32S3.bin
