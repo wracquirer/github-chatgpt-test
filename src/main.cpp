@@ -94,13 +94,17 @@ void updateSnake(Input in){
   if(in.tap){if(in.x<SW/2){dirX=0;dirY=-1;}else{dirX=0;dirY=1;}}
   if(in.select&&dirX==0){dirX=1;dirY=0;}
   if(paused)return;
-  if(millis()-snakeTick<145)return;snakeTick=millis();
+  if (millis() - snakeTick < 145) return;
+  snakeTick = millis();
   Point h={snake[0].x+dirX,snake[0].y+dirY};
   if(h.x<0||h.x>=29||h.y<0||h.y>=19){gameOver=true;beep(180,300);return;}
   for(int i=0;i<snakeLen;i++)if(h.x==snake[i].x&&h.y==snake[i].y){gameOver=true;beep(180,300);return;}
   bool eat=h.x==foodX&&h.y==foodY;
   if(eat&&snakeLen<119){snakeLen++;score+=10;foodX=random(1,28);foodY=random(1,18);beep(1600,55);}
-  for(int i=snakeLen-1;i>0;i--)snake[i]=snake[i-1];snake[0]=h;
+  for (int i = snakeLen - 1; i > 0; i--) {
+    snake[i] = snake[i - 1];
+  }
+  snake[0] = h;
   bestScores[0]=max(bestScores[0],score);
 }
 
@@ -118,10 +122,13 @@ void drawBreakout(){
 void updateBreakout(Input in){
   if(in.back){if(gameOver){screenNow=MENU;return;}paused=!paused;return;}
   if(gameOver){if(in.select||in.tap)resetBreakout();return;}
-  if(in.left)paddleX-=5;if(in.right)paddleX+=5;if(in.tap)paddleX=in.x-25;
+  if (in.left) paddleX -= 5;
+  if (in.right) paddleX += 5;
+  if (in.tap) paddleX = in.x - 25;
   paddleX=constrain(paddleX,0,270);if(paused)return;
   ballX+=ballDX;ballY+=ballDY;
-  if(ballX<4||ballX>316)ballDX=-ballDX;if(ballY<35)ballDY=-ballDY;
+  if (ballX < 4 || ballX > 316) ballDX = -ballDX;
+  if (ballY < 35) ballDY = -ballDY;
   if(ballY>207&&ballY<220&&ballX>paddleX-3&&ballX<paddleX+53){ballDY=-abs(ballDY);ballDX=(ballX-(paddleX+25))/7;}
   if(ballY>237){lives--;if(lives<=0){gameOver=true;beep(160,300);}else{ballX=160;ballY=170;ballDY=-3;}}
   for(int r=0;r<4;r++)for(int c=0;c<10;c++)if(bricks[r][c]&&ballX>8+c*31&&ballX<35+c*31&&ballY>42+r*15&&ballY<53+r*15){bricks[r][c]=0;ballDY=-ballDY;score+=10;beep(1300,25);}
@@ -165,10 +172,9 @@ void updateBubble(Input in){
   if(gameOver){if(in.select||in.tap)resetBubble(),bubbleEnd=millis()+45000;return;}
   if(!bubbleEnd)bubbleEnd=millis()+45000;
   if(millis()>bubbleEnd){gameOver=true;beep(180,250);return;}if(paused)return;
-  bool popped=false;
   if(in.tap||in.select){int tx=in.tap?in.x:160,ty=in.tap?in.y:120;int best=9999,idx=-1;
     for(int i=0;i<9;i++)if(bubbles[i].live){int d=abs(bubbles[i].x-tx)+abs(bubbles[i].y-ty);if(d<best){best=d;idx=i;}}
-    if(idx>=0&&best<75){bubbles[idx].live=false;score+=10;beep(1450,35);popped=true;}
+    if(idx>=0&&best<75){bubbles[idx].live=false;score+=10;beep(1450,35);}
   }
   if(millis()-bubbleSpawn>500){for(auto &b:bubbles)if(!b.live){b={random(18,302),random(55,205),random(10,19),random(1,3),true};bubbleSpawn=millis();break;}}
   for(auto &b:bubbles)if(b.live){b.y-=b.v;if(b.y<35)b.live=false;}
